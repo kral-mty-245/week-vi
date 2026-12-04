@@ -66,6 +66,16 @@
   .btn.win{background:linear-gradient(135deg,#7ff3ff,var(--cyan));color:#031018;box-shadow:0 12px 34px rgba(25,230,255,.4)}
   .btn.and{background:linear-gradient(135deg,#ff6aa8,var(--pink));color:#fff;box-shadow:0 12px 34px rgba(255,47,134,.42)}
   .btn.off{filter:grayscale(.6);opacity:.6;pointer-events:none}
+  .older{margin-top:14px}
+  .older summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);font-weight:700;font-size:14px;list-style:none}
+  .older summary::-webkit-details-marker{display:none}
+  .older ul{list-style:none;margin:10px 0 0;padding:12px;border-radius:14px;background:rgba(8,6,20,.7);border:1px solid rgba(255,255,255,.12);display:grid;gap:8px;max-width:420px}
+  .older a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.05);color:#fff;text-decoration:none;font-size:14px}
+  .older a:hover{background:rgba(255,255,255,.12)}
+  .older a small{opacity:.6}
+  .trailer{margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(255,47,134,.25);max-width:640px}
+  .trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .trailer .tl{padding:8px 14px;font-weight:800;letter-spacing:2px;font-size:12px;background:rgba(255,255,255,.05)}
   .btn svg{width:30px;height:30px;flex:none}
   .meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:var(--dim);font-size:14px}
   .meta span{display:flex;align-items:center;gap:6px}
@@ -171,6 +181,18 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.5 6.2a.4.4 0 0 0-.7-.4l-1.9 3.3a11.6 11.6 0 0 0-9.8 0L5.2 5.8a.4.4 0 1 0-.7.4l1.9 3.3A10.9 10.9 0 0 0 1 18h22a10.9 10.9 0 0 0-5.4-8.5ZM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
           <span>Android'e indir<small>APK</small></span>
         </a>
+      </div>
+      <details class="older">
+        <summary>&#128230; Diğer sürümler</summary>
+        <ul>
+          <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v3.3.0/WeeK-VI-Windows.zip"><span>Windows 3.3.0</span><small>ZIP · 385 MB</small></a></li>
+          <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v3.2.1/WeeK-VI-Windows.zip"><span>Windows 3.2.1</span><small>ZIP · 385 MB</small></a></li>
+          <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v3.2.1/WeeK.VI.3.2.1.apk"><span>Android 3.2.1</span><small>APK · 378 MB</small></a></li>
+        </ul>
+      </details>
+      <div class="trailer">
+        <div class="tl">&#9654; RESMİ FRAGMAN</div>
+        <video controls preload="metadata" playsinline poster="fragman.jpg" src="fragman.mp4"></video>
       </div>
       <div class="meta"><span>Ücretsiz</span><span>Online çok oyunculu</span><span>Türkçe</span></div>
     </div>
