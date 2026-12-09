@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeeK VI · Online davet</title>
+<meta name="description" content="WeeK VI online oyununa davet edildin.">
+<meta property="og:title" content="WeeK VI · Online davet">
+<meta property="og:description" content="Arkadaşın seni WeeK VI'da online odasına çağırıyor. Linke dokun, oyun açılsın.">
+<meta property="og:image" content="https://week-vi.vercel.app/logo.jpg">
+<meta name="theme-color" content="#120821">
+<link rel="icon" href="/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0c0618;--ink:#fff;--dim:#cbbfe6;--cyan:#19e6ff;--pink:#ff2f86;--amber:#ffb03b;--violet:#9b5cff;--card:rgba(22,10,40,.72);--line:rgba(255,255,255,.12)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:var(--bg) url(/bg.jpg) center/cover fixed;color:var(--ink);font-family:Rubik,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(12,6,24,.72),rgba(12,6,24,.94));z-index:0}
+  .card{position:relative;z-index:1;width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;backdrop-filter:blur(14px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:20px;margin-bottom:18px}
+  .brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 18px rgba(255,47,134,.5)}
+  .brand b{color:var(--cyan)} .brand i{font-style:normal;color:var(--pink)}
+  h1{font-size:24px;font-weight:800;margin-bottom:6px}
+  .sub{color:var(--dim);font-size:15px;margin-bottom:18px}
+  .code{font-size:44px;font-weight:900;letter-spacing:6px;color:var(--amber);background:rgba(0,0,0,.35);border:1px dashed rgba(255,176,59,.5);border-radius:14px;padding:10px 0;margin:6px 0 20px;user-select:all}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:14px;font-weight:800;font-size:17px;color:#fff;text-decoration:none;border:0;cursor:pointer;margin-top:10px;font-family:inherit}
+  .open{background:linear-gradient(90deg,var(--pink),var(--violet));box-shadow:0 0 26px rgba(255,47,134,.45)}
+  .win{background:rgba(25,230,255,.14);border:1px solid rgba(25,230,255,.5)}
+  .and{background:rgba(120,220,90,.14);border:1px solid rgba(120,220,90,.5)}
+  .msg{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(255,176,59,.12);border:1px solid rgba(255,176,59,.4);color:#ffe2b0;font-size:14px;text-align:left}
+  .msg.show{display:block}
+  .steps{margin-top:20px;text-align:left;color:var(--dim);font-size:14px;line-height:1.6}
+  .steps b{color:#fff}
+  .dl{display:none}
+  .dl.show{display:block}
+  .small{margin-top:18px;font-size:12px;color:rgba(203,191,230,.7)}
+  a.home{color:var(--cyan)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><img src="/logo.jpg" alt=""><span><b>WeeK</b> <i>VI</i></span></div>
+  <h1 id="title">Online oyuna davet edildin!</h1>
+  <p class="sub">Arkadaşın seni Vice City'deki online odasına çağırıyor.</p>
+  <div class="code" id="code">······</div>
+
+  <a class="btn open" id="open" href="#">▶ OYUNU AÇ VE KATIL</a>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="dl" id="dl">
+    <a class="btn and" id="dl-and" href="https://github.com/kral-mty-245/week-vi/releases/latest/download/WeeK-VI-Android.apk">⬇ Android için indir (APK)</a>
+    <a class="btn win" id="dl-win" href="https://github.com/kral-mty-245/week-vi/releases/latest/download/WeeK-VI-Windows.zip">⬇ Windows için indir (ZIP)</a>
+  </div>
+
+  <div class="steps">
+    <b>Nasıl katılırım?</b><br>
+    1. Oyun yüklüyse yukarıdaki butona dokun, oyun açılıp odaya sorar.<br>
+    2. Hesabın yoksa oyun önce adını sorar (hesap açma), sonra odaya girersin.<br>
+    3. Oyun yüklü değilse indir, kur, sonra bu linke tekrar dokun.<br>
+    4. Olmadıysa: oyunda <b>ONLINE</b> menüsünde kodu elle yaz.
+  </div>
+  <p class="small">Sadece WeeK VI'nın resmi sitesinden indir · <a class="home" href="/">week-vi.vercel.app</a></p>
+</div>
+<script>
+(function(){
+  var m = location.pathname.match(/\/online\/([A-Za-z0-9]{4,12})/);
+  var code = m ? m[1].toUpperCase() : "";
+  var q = new URLSearchParams(location.search);
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua), weekBrowser = /WeeKBrowser/i.test(ua);
+  var codeEl = document.getElementById("code"), openEl = document.getElementById("open");
+  var msg = document.getElementById("msg"), dl = document.getElementById("dl");
+  function say(t){ msg.innerHTML = t; msg.classList.add("show"); }
+  function showDl(){ dl.classList.add("show");
+    document.getElementById(android ? "dl-and" : "dl-win").style.order = -1; }
+
+  if (!code) {
+    document.getElementById("title").textContent = "Davet linki eksik";
+    codeEl.textContent = "?";
+    openEl.style.display = "none";
+    say("Bu linkte oda kodu yok. Arkadaşından linki tekrar iste.");
+    showDl();
+    return;
+  }
+  codeEl.textContent = code;
+  document.title = "WeeK VI · Oda " + code;
+
+  var gameUrl = "weekvi://join/" + code;
+  var fallback = location.origin + "/online/" + code + "?yok=1";
+  var intentUrl = "intent://join/" + code + "#Intent;scheme=weekvi;package=com.week.vi;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+  openEl.href = android && !weekBrowser ? intentUrl : gameUrl;
+
+  if (q.get("yok") === "1") {
+    say("<b>WeeK VI bu cihazda yüklü değil.</b> Önce indirip kur, sonra davet linkine tekrar dokun.");
+    showDl();
+    return;
+  }
+
+  // try to open the game; if nothing takes the page away, it is not installed (or the browser blocked it)
+  var left = false;
+  function gone(){ left = true; }
+  window.addEventListener("blur", gone);
+  window.addEventListener("pagehide", gone);
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) gone(); });
+  function tryOpen(){
+    left = false;
+    location.href = openEl.href;
+    setTimeout(function(){
+      if (!left) {
+        say(android ? "Oyun açılmadıysa <b>WeeK VI yüklü değil</b>. Aşağıdan indirip kur, sonra linke tekrar dokun."
+                    : "Oyun açılmadıysa <b>WeeK VI yüklü değil</b> ya da hiç açılmadı. İndirip bir kere aç (bağlantı o zaman tanınır), sonra linke tekrar tıkla.");
+        showDl();
+      }
+    }, 2200);
+  }
+  openEl.addEventListener("click", function(e){ e.preventDefault(); tryOpen(); });
+  setTimeout(tryOpen, 400);
+})();
+</script>
+</body>
+</html>

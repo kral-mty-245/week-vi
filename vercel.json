@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/online/:code", "destination": "/online.html" },
+    { "source": "/online", "destination": "/online.html" }
+  ],
+  "headers": [
+    { "source": "/.well-known/assetlinks.json", "headers": [ { "key": "Content-Type", "value": "application/json" } ] }
+  ]
+}

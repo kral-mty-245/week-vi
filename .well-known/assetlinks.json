@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.week.vi",
+      "sha256_cert_fingerprints": ["6A:87:09:11:8C:F3:3A:2A:1C:0E:EC:0E:68:AB:70:73:5E:2A:E2:68:CA:FA:10:71:A5:F0:35:FF:D7:1F:F0:73"]
+    }
+  }
+]
