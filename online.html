@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WeeK VI · Online davet</title>
-<meta name="description" content="WeeK VI online oyununa davet edildin.">
-<meta property="og:title" content="WeeK VI · Online davet">
-<meta property="og:description" content="Arkadaşın seni WeeK VI'da online odasına çağırıyor. Linke dokun, oyun açılsın.">
+<title>WeeK VII · Online davet</title>
+<meta name="description" content="WeeK VII online oyununa davet edildin.">
+<meta property="og:title" content="WeeK VII · Online davet">
+<meta property="og:description" content="Arkadaşın seni WeeK VII'de online odasına çağırıyor. Linke dokun, oyun açılsın.">
 <meta property="og:image" content="https://week-vi.vercel.app/logo.jpg">
 <meta name="theme-color" content="#120821">
 <link rel="icon" href="/logo.jpg">
@@ -40,7 +40,7 @@
 </head>
 <body>
 <div class="card">
-  <div class="brand"><img src="/logo.jpg" alt=""><span><b>WeeK</b> <i>VI</i></span></div>
+  <div class="brand"><img src="/logo.jpg" alt=""><span><b>WeeK</b> <i>VII</i></span></div>
   <h1 id="title">Online oyuna davet edildin!</h1>
   <p class="sub">Arkadaşın seni Vice City'deki online odasına çağırıyor.</p>
   <div class="code" id="code">······</div>
@@ -61,7 +61,7 @@
     3. Oyun yüklü değilse indir, kur, sonra bu linke tekrar dokun.<br>
     4. Olmadıysa: oyunda <b>ONLINE</b> menüsünde kodu elle yaz.
   </div>
-  <p class="small">Sadece WeeK VI'nın resmi sitesinden indir · <a class="home" href="/">week-vi.vercel.app</a></p>
+  <p class="small">Sadece WeeK VII'nin resmi sitesinden indir · <a class="home" href="/">week-vi.vercel.app</a></p>
 </div>
 <script>
 (function(){
@@ -85,7 +85,7 @@
     return;
   }
   codeEl.textContent = code;
-  document.title = "WeeK VI · Oda " + code;
+  document.title = "WeeK VII · Oda " + code;
 
   var gameUrl = "weekvi://join/" + code;
   var fallback = location.origin + "/online/" + code + "?yok=1";
@@ -93,7 +93,7 @@
   openEl.href = android && !weekBrowser ? intentUrl : gameUrl;
 
   if (q.get("yok") === "1") {
-    say("<b>WeeK VI bu cihazda yüklü değil.</b> Önce indirip kur, sonra davet linkine tekrar dokun.");
+    say("<b>WeeK VII bu cihazda yüklü değil.</b> Önce indirip kur, sonra davet linkine tekrar dokun.");
     showDl();
     return;
   }
@@ -109,8 +109,8 @@
     location.href = openEl.href;
     setTimeout(function(){
       if (!left) {
-        say(android ? "Oyun açılmadıysa <b>WeeK VI yüklü değil</b>. Aşağıdan indirip kur, sonra linke tekrar dokun."
-                    : "Oyun açılmadıysa <b>WeeK VI yüklü değil</b> ya da hiç açılmadı. İndirip bir kere aç (bağlantı o zaman tanınır), sonra linke tekrar tıkla.");
+        say(android ? "Oyun açılmadıysa <b>WeeK VII yüklü değil</b>. Aşağıdan indirip kur, sonra linke tekrar dokun."
+                    : "Oyun açılmadıysa <b>WeeK VII yüklü değil</b> ya da hiç açılmadı. İndirip bir kere aç (bağlantı o zaman tanınır), sonra linke tekrar tıkla.");
         showDl();
       }
     }, 2200);
