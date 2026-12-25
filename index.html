@@ -143,6 +143,15 @@
   .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
   .box h3{display:flex;align-items:center;gap:10px;font-size:21px;margin-bottom:16px}
   .box h3 svg{width:26px;height:26px}
+  .req{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:34px}
+  .req .all{color:var(--dim);margin:-6px 0 14px}
+  .req table{width:100%;border-collapse:collapse;color:#ebe5ff}
+  .req th,.req td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
+  .req thead th{border-top:0;color:var(--dim);font-size:13px;font-weight:600}
+  .req tbody th{color:var(--cyan);font-weight:800;width:24%}
+  .req td{width:38%}
+  .req .tip{color:var(--dim);font-size:14.5px;max-width:70ch}
+  @media (max-width:700px){.req thead{display:none}.req tr{display:block;border-top:1px solid var(--line);padding:12px 0}.req th,.req td{display:block;border:0;padding:3px 0;width:auto!important}.req td::before{content:attr(data-l) ": ";color:var(--dim)}}
   .steps{counter-reset:s;display:grid;gap:10px}
   .steps li{list-style:none;counter-increment:s;padding:12px 12px 12px 50px;position:relative;color:#ebe5ff;border-radius:12px;background:rgba(255,255,255,.04)}
   .steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--amber);color:#1a0d00;font-weight:800;display:grid;place-items:center;font-size:14px}
@@ -173,6 +182,7 @@
       <a href="#ozellikler">Özellikler</a>
       <a href="#ortakoy">Ortaköy</a>
       <a href="#galeri">Galeri</a>
+      <a href="#gereksinim">Gereksinimler</a>
       <a href="#kurulum">Kurulum</a>
       <a class="navcta" href="#indir">İndir</a>
     </div>
@@ -184,7 +194,7 @@
   <div class="grid-floor"></div>
   <div class="wrap">
     <div>
-      <span class="kicker"><span class="dot"></span><span id="ver">SÜRÜM 7.5.0 · ÇIKTI</span></span>
+      <span class="kicker"><span class="dot"></span><span id="ver">SÜRÜM 7.6.0 · ÇIKTI</span></span>
       <h1 class="title"><span class="w">WeeK</span><br><span class="v">VII</span></h1>
       <div class="tag">NEON · SUÇ · İMPARATORLUK</div>
       <p class="lead">Kaan ve Nomi'nin hikâyesi başladı. Üç şehir tamamen senin: Los Angeles, İstanbul Ortaköy ve yepyeni NOMI City. Soygunlar, yarışlar, işletmeler, taksi ve ambulans işleri, lunapark ve daha fazlası. Arkadaşlarını topla, online'da aynı şehirde birlikte oynayın.</p>
@@ -205,7 +215,10 @@
       <details class="older">
         <summary>&#128230; Diğer sürümler</summary>
         <ul>
-          <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v20.4.0/WeeK-VI-Linux-USB.tar.gz"><span>&#128039; Linux USB 20.4.0 · akıllı tahta</span><small>TAR.GZ · 128 MB</small></a></li>
+          <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v20.5.0/WeeK-VI-Linux-USB.tar.gz"><span>&#128039; Linux USB 20.5.0 · akıllı tahta</span><small>TAR.GZ · 326 MB</small></a></li>
+          <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v7.5.0/WeeK-VI-Windows.zip"><span>Windows 7.5.0</span><small>ZIP · 866 MB</small></a></li>
+          <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v7.5.0/WeeK-VI-Android.apk"><span>Android 7.5.0</span><small>APK · 316 MB</small></a></li>
+          <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v7.5.0/WeeK-VI-Linux.tar.gz"><span>Linux 7.5.0</span><small>TAR.GZ · 128 MB</small></a></li>
           <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v7.4.0/WeeK-VI-Windows.zip"><span>Windows 7.4.0</span><small>ZIP · 160 MB</small></a></li>
           <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v7.4.0/WeeK-VI-Android.apk"><span>Android 7.4.0</span><small>APK · 118 MB</small></a></li>
           <li><a href="https://github.com/kral-mty-245/week-vi/releases/download/v7.4.0/WeeK-VI-Linux.tar.gz"><span>Linux 7.4.0</span><small>TAR.GZ · 125 MB</small></a></li>
@@ -298,9 +311,15 @@
 
 <section id="yenilikler">
   <div class="wrap">
-    <div class="eyebrow reveal">7.5.0 YENİLİKLERİ</div>
-    <h2 class="reveal">NOMI City <span>açıldı</span></h2>
+    <div class="eyebrow reveal">7.6.0 YENİLİKLERİ</div>
+    <h2 class="reveal">NOMI City <span>her yerde</span></h2>
     <div class="features">
+      <div class="card reveal"><div class="ic">⛴️</div><b>Vapuru kaçır</b><p>Kaptanı saf dışı bırak, dümene geç. Deniz polisi botlarla peşine düşer; karşı kıyıya canlı varırsan aranman silinir.</p></div>
+      <div class="card reveal"><div class="ic">🚌</div><b>Otobüste özgürsün</b><p>Ayağa kalkıp içeride yürü, istediğin yerde in ya da direksiyona geçip otobüsü kaçır.</p></div>
+      <div class="card reveal"><div class="ic">🏬</div><b>AVM ve otopark onarıldı</b><p>NOMI PARK AVM'nin merdivenleri ve ışıkları, otoparkın rampaları düzeldi. Lunapark treninden de istediğin an inebilirsin.</p></div>
+      <div class="card reveal"><div class="ic">✨</div><b>Telefonda NOMI City Ultra</b><p>Güçlü telefonlarda gölgeler, yansımalar, sis ve gerçek insanlar. Grafik ayarlarından aç.</p></div>
+      <div class="card reveal"><div class="ic">🐧</div><b>Akıllı tahtada NOMI City</b><p>Yeni şehir artık Linux'ta ve akıllı tahtada da var.</p></div>
+      <div class="card reveal"><div class="ic">👆</div><b>Cevaba dokun</b><p>Linux'ta insanlarla konuşurken çıkan seçeneklere parmağınla dokunabilirsin. Açılış videoları da artık oynuyor.</p></div>
       <div class="card reveal"><div class="ic">🏙️</div><b>NOMI City</b><p>Gökdelenler, eski şehir, liman, sahil, lunapark, tren, AVM ve hastane. Burada hep NOMI'sin.</p></div>
       <div class="card reveal"><div class="ic">✈️</div><b>Uçağa bin ya da uçur</b><p>NOMI City Havalimanı'nda telefondan bilet al, sıraya gir, koltuğuna otur. 15 uçaktan birini kendin de uçurabilirsin.</p></div>
       <div class="card reveal"><div class="ic">🚌</div><b>Otobüs ve dolmuş</b><p>7 hat, 72 durak ve NomiKart. Yolda yer isteyen teyzeler ve kavgalar var.</p></div>
@@ -352,6 +371,53 @@
     </div>
   </div>
   <div class="lb" id="lb" hidden><img alt=""><button aria-label="Kapat">✕</button></div>
+</section>
+
+<section id="gereksinim">
+  <div class="wrap">
+    <div class="eyebrow reveal">SİSTEM GEREKSİNİMLERİ</div>
+    <h2 class="reveal">Cihazın <span>kaldırır mı?</span></h2>
+    <div class="req">
+      <div class="box reveal">
+        <h3>💻 Windows</h3>
+        <p class="all">Windows 10 ya da 11 (64 bit) ve 3 GB boş yer. DLSS için RTX ekran kartı gerekir.</p>
+        <table>
+          <thead><tr><th scope="col">Harita</th><th scope="col">En az</th><th scope="col">Önerilen</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Los Angeles</th><td data-l="En az">4 çekirdek, 8 GB RAM, GTX 1050</td><td data-l="Önerilen">6 çekirdek, 16 GB RAM, GTX 1660 / RTX 2060</td></tr>
+            <tr><th scope="row">Ortaköy</th><td data-l="En az">4 çekirdek, 8 GB RAM, GTX 1050</td><td data-l="Önerilen">6 çekirdek, 16 GB RAM, GTX 1660 / RTX 2060</td></tr>
+            <tr><th scope="row">NOMI City</th><td data-l="En az">6 çekirdek, 16 GB RAM, GTX 1660 / RTX 2060</td><td data-l="Önerilen">8 çekirdek, 16 GB RAM, RTX 4060 ve üstü</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box reveal">
+        <h3>📱 Android</h3>
+        <p class="all">Android 8 ve üstü, 64 bit telefon ve 1 GB boş yer.</p>
+        <table>
+          <thead><tr><th scope="col">Harita</th><th scope="col">En az</th><th scope="col">Önerilen</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Los Angeles</th><td data-l="En az">3 GB RAM</td><td data-l="Önerilen">6 GB RAM, orta seviye işlemci</td></tr>
+            <tr><th scope="row">Ortaköy</th><td data-l="En az">3 GB RAM</td><td data-l="Önerilen">6 GB RAM, orta seviye işlemci</td></tr>
+            <tr><th scope="row">NOMI City (Hafif)</th><td data-l="En az">4 GB RAM</td><td data-l="Önerilen">6 GB RAM, Snapdragon 778G ayarı</td></tr>
+            <tr><th scope="row">NOMI City (Ultra)</th><td data-l="En az">6 GB RAM ve Vulkan</td><td data-l="Önerilen">8-12 GB RAM, Snapdragon 8 Gen 2 ve üstü</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box reveal">
+        <h3>🐧 Linux ve akıllı tahta</h3>
+        <p class="all">64 bit Linux (Pardus, Debian) ve 1 GB boş yer. USB paketi için 2 GB boş yeri olan bir bellek yeter.</p>
+        <table>
+          <thead><tr><th scope="col">Harita</th><th scope="col">En az</th><th scope="col">Önerilen</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Los Angeles</th><td data-l="En az">Intel i3-4000M, Intel HD 4600, 8 GB RAM</td><td data-l="Önerilen">4 çekirdek, 8 GB RAM, daha yeni ekran kartı</td></tr>
+            <tr><th scope="row">Ortaköy</th><td data-l="En az">Intel i3-4000M, Intel HD 4600, 8 GB RAM</td><td data-l="Önerilen">4 çekirdek, 8 GB RAM, daha yeni ekran kartı</td></tr>
+            <tr><th scope="row">NOMI City</th><td data-l="En az">Intel i3-4000M, Intel HD 4600, 8 GB RAM</td><td data-l="Önerilen">4 çekirdek, 8 GB RAM, daha yeni ekran kartı</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip reveal">İşlemci, ekran kartı ve RAM önerileri yaklaşık değerlerdir, her cihazda tek tek denenmedi. Oyun takılırsa AYARLAR → GRAFİK AYARLARI'ndan kaliteyi düşür. Online için internet gerekir, NOMI City tek kişiliktir.</p>
+    </div>
+  </div>
 </section>
 
 <section id="kurulum">
